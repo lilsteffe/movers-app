@@ -6,6 +6,8 @@ services:
     buildCommand: npm ci --omit=dev
     startCommand: node src/server.ts
     healthCheckPath: /login
+    domains:
+      - seuranta.stenforstransport.fi
     disk:
       name: data
       mountPath: /var/data
@@ -20,6 +22,6 @@ services:
       - key: PORT
         value: "10000"
       - key: BASE_URL
-        sync: false
+        value: https://seuranta.stenforstransport.fi
       - key: STAFF_PASSWORD
         sync: false

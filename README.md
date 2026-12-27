@@ -31,10 +31,11 @@ Open http://localhost:3000.
 
 `render.yaml` sets the app up on [Render](https://render.com) in Frankfurt, with a disk that keeps the data.
 
-1. In Render, choose **New > Blueprint** and pick this repository.
-2. `STAFF_PASSWORD`: choose one of at least 12 characters.
-3. `BASE_URL`: the address customers will use, starting with `https://`. Tracking links are built from it.
-4. In the service's settings, add that address as a custom domain, then create the DNS record Render shows.
+1. Open https://render.com/deploy?repo=https://github.com/lilsteffe/movers-app
+2. Choose a `STAFF_PASSWORD` of at least 12 characters and confirm.
+3. Create the DNS record that Render shows for the custom domain.
+
+To use another address, change both `domains` and `BASE_URL` in `render.yaml`.
 
 The app also runs on any other server with Node and a permanent disk, behind https. All data is in the one
 file named by `DB_PATH`.
