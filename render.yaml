@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: movers-app
+    runtime: node
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.ts
+    healthCheckPath: /login
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: COMPANY_NAME
+        value: Stenfors Transport
+      - key: COMPANY_PHONE
+        value: "+358414876647"
+      - key: DB_PATH
+        value: /var/data/movers.db
+      - key: PORT
+        value: "10000"
+      - key: BASE_URL
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
